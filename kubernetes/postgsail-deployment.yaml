@@ -1,7 +1,10 @@
+---
 apiVersion: v1
 kind: Namespace
 metadata:
   name: postgsail
+spec: {}
+status: {}
 
 ---
 apiVersion: v1
