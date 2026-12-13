@@ -33,7 +33,8 @@ import monitoringPng from "assets/img/monitoring.png";
 import logsPng from "assets/img/logs.png";
 //import mapPng from "assets/img/map.png";
 import statsPng from "assets/img/stats.png";
-import demoMp4 from "assets/demo.mp4"
+import mcpPng from "assets/img/mcp.png";
+import demoMp4 from "assets/img/demo.mp4"
 
 export const Home = memo(() => {
 	const { t } = useTranslation({ Home });
@@ -55,7 +56,10 @@ export const Home = memo(() => {
 						"src": demoMp4,
 						"type": "video/mp4"
 					  }
-					]
+					],
+					"autoPlay": true,
+					"muted": true,
+					"loop": true
 				  }}
 				hasLinkToSectionBellow={true}
 				illustrationZoomFactor={1.3}
@@ -106,6 +110,27 @@ export const Home = memo(() => {
 				"hasShadow": true
 			}}
 			illustrationPosition='left'
+			hasAnimation={true}
+		/>
+
+{/*
+	New section: AI agent access via the PostgSail MCP server.
+	Alternates back to the right-hand illustration position to keep the
+	left/right/left/right rhythm of the page (article1=left, article2=right,
+	article3=left, article4=right).
+*/}
+<GlArticle
+			title={t("article4Title")}
+			body={t("article4Body")}
+			buttonLabel={t("article4ButtonLabel")}
+			buttonLink={{
+				"href": "https://github.com/xbgmsharp/postgsail-mcp-server",
+			}}
+			illustration={{
+				"type": "image",
+				"src": mcpPng,
+				"hasShadow": true
+			}}
 			hasAnimation={true}
 		/>
 
@@ -178,6 +203,14 @@ export const Home = memo(() => {
 						"title": t(`checkListElementTitle9`),
 						"description": t("checkListElementDescription9")
 					},
+					{
+						"title": t(`checkListElementTitle10`),
+						"description": t("checkListElementDescription10")
+					},
+					{
+						"title": t(`checkListElementTitle11`),
+						"description": t("checkListElementDescription11")
+					},
 				]
 			}
 		/>
@@ -244,6 +277,9 @@ export const { i18n } = declareComponentKeys<
 	| "article3Title"
 	| "article3Body"
 	| "article3ButtonLabel"
+	| "article4Title"
+	| "article4Body"
+	| "article4ButtonLabel"
 	| "projectCardTitle1"
 	| "projectCardTitle2"
 	| "projectCardTitle3"
@@ -262,6 +298,8 @@ export const { i18n } = declareComponentKeys<
 	| "checkListElementTitle7"
 	| "checkListElementTitle8"
 	| "checkListElementTitle9"
+	| "checkListElementTitle10"
+	| "checkListElementTitle11"
 	| "checkListElementDescription1"
 	| "checkListElementDescription2"
 	| "checkListElementDescription3"
@@ -271,4 +309,6 @@ export const { i18n } = declareComponentKeys<
 	| "checkListElementDescription7"
 	| "checkListElementDescription8"
 	| "checkListElementDescription9"
+	| "checkListElementDescription10"
+	| "checkListElementDescription11"
 >()({ Home });
