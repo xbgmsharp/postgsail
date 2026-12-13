@@ -2,8 +2,8 @@
 authors = ["xbgmsharp"]
 language = "en"
 src = "src"
-title = "Postgsail Documentation"
-description = "PostgreSQL-based vessel data management system that automatically logs sailing voyages and monitors vessel telemetry from SignalK servers."
+title = "PostgSail Documentation"
+description = "PostgSail: Navigate. Track. Share. PostgreSQL-based vessel data management system that automatically logs sailing voyages and monitors vessel telemetry from Signal K servers."
 
 [output.html]
 default-theme = "light"
