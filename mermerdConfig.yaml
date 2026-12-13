@@ -10,11 +10,20 @@ schema:
   - "auth"
 
 # Define what tables should be used
-useAllTables: true
-# or
-#selectedTables:
-#  - city
-#  - customer
+# Limit to core domain tables — avoids TimescaleDB internal chunks,
+# ne_10m_geography_marine_polys (30+ language columns), spatial_ref_sys, etc.
+#useAllTables: true
+selectedTables:
+  - api.logbook
+  - api.metadata
+  - api.metrics
+  - api.moorages
+  - api.stays
+  - api.stays_at
+  - auth.accounts
+  - auth.vessels
+  - auth.otp
+  - public.process_queue
 
 # Additional flags
 showAllConstraints: true
@@ -23,10 +32,8 @@ outputFileName: "postgsail.md"
 debug: true
 omitConstraintLabels: true
 omitAttributeKeys: true
-showDescriptions:
-  - enumValues
-  - columnComments
-  - notNull
+# showDescriptions removed — column annotations make each entity block very tall
+# and the diagram unnavigable. The pan+zoom in mermaid-init.js handles navigation.
 showSchemaPrefix: true
 schemaPrefixSeparator: "_"
 
