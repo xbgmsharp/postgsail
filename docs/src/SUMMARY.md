@@ -1,6 +1,7 @@
 # Summary
 
 [Introduction](introduction.md)
+[What is PostgSail?](what-is-postgsail.md)
 
 # User Guide
 
@@ -21,6 +22,7 @@
 - [AI assistant (MCP)](mcp.md)
 - [Grafana dashboards](user/grafana.md)
 - [Profile, sharing & privacy](user/settings.md)
+- [How signing in to PostgSail works](user/sso.md)
 - [Troubleshooting](user/troubleshooting.md)
 - [FAQ](user/faq.md)
 

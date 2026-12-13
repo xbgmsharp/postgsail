@@ -1,0 +1,54 @@
+# PostgSail
+
+*Navigate. Track. Share.*
+
+> PostgSail is an open-source logbook and monitoring platform for boats. It reads telemetry from a Signal K server on board and automatically turns it into a logbook of voyages, stays and moorages, with no manual start or stop. It runs as a free hosted service for a single vessel or self-hosted on your own hardware, under the Apache 2.0 licence.
+
+PostgSail is built on PostgreSQL with TimescaleDB, PostGIS and MobilityDB, served through PostgREST, with a Vue 3 web interface and Grafana dashboards. Unusually for marine software, it exposes a Model Context Protocol (MCP) server, so an AI assistant can query a vessel's own logbook, moorages and monitoring data in natural language.
+
+Terminology used throughout these docs: a **log** is a passage between two places, a **stay** is time spent at one, and a **moorage** is a place the boat has been, with its arrivals and departures attached.
+
+## Start here
+
+- [What is PostgSail, and how it compares](https://docs.openplotter.cloud/what-is-postgsail.html): plain-language overview, the MCP angle, and an honest comparison with Saillogger, signalk-logbook, NoForeignLand and a do-it-yourself Grafana stack.
+- [Introduction](https://docs.openplotter.cloud/introduction.html): feature list and project overview.
+- [Getting started](https://docs.openplotter.cloud/user/getting-started.html): create an account and connect a vessel.
+- [Signal K plugin](https://docs.openplotter.cloud/plugin.html): install and configure `signalk-postgsail`, the on-board data feed.
+
+## AI and programmatic access
+
+- [AI assistant (MCP)](https://docs.openplotter.cloud/mcp.html): connect Claude, LeChat or any MCP client to `https://mcp.openplotter.cloud/mcp`; authentication, available methods and example questions.
+- [API](https://docs.openplotter.cloud/api.html): the PostgREST HTTP API behind the web interface.
+- [ERD schema](https://docs.openplotter.cloud/postgsail.html): entity relationships for the database.
+
+## Using PostgSail
+
+- [How it works: logs, stays and moorages](https://docs.openplotter.cloud/user/how-it-works.html): how a telemetry stream becomes voyages and places.
+- [Logbook](https://docs.openplotter.cloud/user/logbook.html): viewing, editing and exporting voyages as CSV, GPX, GeoJSON, KML, PNG or MP4.
+- [Stays and moorages](https://docs.openplotter.cloud/user/stays-moorages.html)
+- [Monitoring and energy](https://docs.openplotter.cloud/user/monitoring.html): battery, solar, tanks, sensors and trends.
+- [Notifications and Telegram bot](https://docs.openplotter.cloud/user/notifications.html): alerts by email, Pushover or Telegram.
+- [Timelapse](https://docs.openplotter.cloud/user/timelapse.html), [Statistics](https://docs.openplotter.cloud/user/stats.html), [Badges](https://docs.openplotter.cloud/user/badges.html)
+- [NoForeignLand](https://docs.openplotter.cloud/user/noforeignland.html) and [Windy weather station](https://docs.openplotter.cloud/user/windy.html): publishing to external services.
+- [Profile, sharing and privacy](https://docs.openplotter.cloud/user/settings.html): what is shared publicly and what is not.
+- [FAQ](https://docs.openplotter.cloud/user/faq.html)
+
+## Self-hosting
+
+- [Deployment](https://docs.openplotter.cloud/deployment.html) and [Setup](https://docs.openplotter.cloud/setup.html): running your own instance.
+- [Environment variables](https://docs.openplotter.cloud/env-vars.html)
+- [Docker Compose](https://docs.openplotter.cloud/run-with-docker-compose.html), [Kubernetes](https://docs.openplotter.cloud/run-with-kubernetes.html), [AWS](https://docs.openplotter.cloud/run-with-aws.html)
+- [Upgrade](https://docs.openplotter.cloud/upgrade.html) and [Troubleshooting](https://docs.openplotter.cloud/troubleshooting.html)
+
+## Source code
+
+- [postgsail](https://github.com/xbgmsharp/postgsail): backend, SQL schema and Docker stack.
+- [signalk-postgsail](https://github.com/xbgmsharp/signalk-postgsail): the Signal K server plugin that feeds it.
+- [postgsail-mcp-server](https://github.com/xbgmsharp/postgsail-mcp-server): the MCP server.
+- [vuestic-postgsail](https://github.com/xbgmsharp/vuestic-postgsail): the Vue 3 web interface.
+- [postgsail-telegram-bot](https://github.com/xbgmsharp/postgsail-telegram-bot): the Telegram bot.
+
+## Optional
+
+- [Database reference](https://docs.openplotter.cloud/db/index.html): every table and view, generated from the schema.
+- [Development](https://docs.openplotter.cloud/development.html) and [Contributing](https://docs.openplotter.cloud/contributing.html)

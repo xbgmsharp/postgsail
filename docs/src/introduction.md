@@ -4,6 +4,7 @@
     <img src="https://iot.openplotter.cloud/android-chrome-192x192.png" alt="Logo">
   </a>
 <br/>
+<strong>PostgSail: Navigate. Track. Share.</strong>
 <br/>
 <video controls>
   <source src="https://github.com/xbgmsharp/signalk-postgsail/assets/1498985/b2669c39-11ad-4a50-9f91-9397f9057ee8" type="video/mp4">
