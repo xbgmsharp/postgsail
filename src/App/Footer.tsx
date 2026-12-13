@@ -17,7 +17,7 @@ export const Footer = memo(() => {
 			},
 			{
 				"label": t("link3label"),
-				"href": "https://github.com/xbgmsharp/postgsail/blob/main/README.md",
+				"href": "https://docs.openplotter.cloud/",
 			},
 			{
 				"label": "Support",
