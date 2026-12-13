@@ -56,8 +56,8 @@ jobs:
 
       - name: Install tbls
         run: |
-          TBLS_VERSION=v1.73.1
-          curl -sLo /tmp/tbls.tar.gz "https://github.com/k1LoW/tbls/releases/download/${TBLS_VERSION}/tbls_linux_amd64.tar.gz"
+          TBLS_VERSION=v1.97.0
+          curl -fsSLo /tmp/tbls.tar.gz "https://github.com/k1LoW/tbls/releases/download/${TBLS_VERSION}/tbls_${TBLS_VERSION}_linux_amd64.tar.gz"
           sudo tar xzf /tmp/tbls.tar.gz -C /usr/local/bin tbls
           rm /tmp/tbls.tar.gz
 
