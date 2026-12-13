@@ -10,7 +10,8 @@ const { LanguageSelect } = createLanguageSelect<Language>({
 	"languagesPrettyPrint": {
 		"en": "English",
 		"fr": "Francais",
-		"es": "Spanish"
+		"es": "Spanish",
+		"de": "Deutsch"
 	}
 })
 
@@ -18,7 +19,7 @@ export const Header = memo(() => {
 	const { t } = useTranslation({ Header })
 	const { lang, setLang } = useLang();
 	return <GlHeader
-		title={<a {...routes.home().link}><h1><img src={PostgsailLogo} alt="Postgsail Logo" height={48}/></h1></a>}
+		title={<a {...routes.home().link}><h1><img src={PostgsailLogo} alt="PostgSail: Navigate. Track. Share." height={48}/></h1></a>}
 		links={[
 			{
 				"label": t("link2label"),
@@ -26,7 +27,7 @@ export const Header = memo(() => {
 			},
 			{
 				"label": t("link3label"),
-				"href": "https://github.com/xbgmsharp/postgsail/blob/main/README.md",
+				"href": "https://docs.openplotter.cloud/",
 			},
 		]}
 		enableDarkModeSwitch={true}
