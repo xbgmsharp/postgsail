@@ -10,40 +10,96 @@
       name="description"
       content="PostgSail effortlessly logs your voyages, automatically capturing your trips, moorages, dockings and anchorages with no additional need to stop/start anything. Built for sailors, motorboats and commercial uses."
     />
+    <link rel="canonical" href="https://postgsail.eu/" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+      %PUBLIC_URL% is replaced with the URL of the `public` folder at build time.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
+      The absolute URLs below (canonical, Open Graph, JSON-LD) are deliberately
+      hardcoded: crawlers and link unfurlers need a full URL, and %PUBLIC_URL%
+      resolves to an empty string at the domain root. Update them together if
+      the domain ever changes.
     -->
+
+    <!-- Open Graph: how the link renders when shared -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PostgSail" />
+    <meta property="og:url" content="https://postgsail.eu/" />
+    <meta property="og:title" content="PostgSail - the automatic logbook for your boat" />
+    <meta
+      property="og:description"
+      content="Open-source logbook and monitoring for boats. Signal K telemetry becomes voyages, stays and moorages automatically, with no manual start or stop. Self-hosted or hosted."
+    />
+    <meta property="og:image" content="https://postgsail.eu/social-card.png" />
+    <meta property="og:image:alt" content="PostgSail - the automatic logbook for your boat" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PostgSail - the automatic logbook for your boat" />
+    <meta
+      name="twitter:description"
+      content="Open-source logbook and monitoring for boats. Signal K telemetry becomes voyages, stays and moorages automatically."
+    />
+    <meta name="twitter:image" content="https://postgsail.eu/social-card.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
 
-    <title>PostgSail</title>
+    <title>PostgSail - the automatic logbook for your boat</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PostgSail",
+        "url": "https://postgsail.eu/",
+        "applicationCategory": "https://schema.org/UtilitiesApplication",
+        "applicationSubCategory": "Marine logbook and vessel monitoring",
+        "operatingSystem": "Linux, Docker, Web",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "description": "Open-source logbook and monitoring platform for boats. A Signal K plugin feeds vessel telemetry to a PostgreSQL backend, which automatically logs voyages, stays and moorages with no manual start or stop.",
+        "softwareHelp": "https://docs.openplotter.cloud/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "sameAs": [
+          "https://github.com/xbgmsharp/postgsail",
+          "https://www.npmjs.com/package/signalk-postgsail"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>PostgSail - the automatic logbook for your boat</h1>
+      <p>
+        PostgSail is an open-source logbook and monitoring platform for boats. It
+        reads telemetry from a <a href="https://signalk.org">Signal K</a> server on
+        board and turns it into a logbook of voyages, stays and moorages
+        automatically: you never start or stop a trip by hand.
+      </p>
+      <p>
+        Maps and trip statistics, timelapse replay in 2D and 3D, remote monitoring
+        of batteries, tanks and sensors, alerting by email, Pushover or Telegram,
+        Grafana dashboards, exports to CSV, GPX, GeoJSON, KML and MP4, and an MCP
+        server so an AI assistant can answer questions about your own vessel data.
+      </p>
+      <p>
+        Run it yourself with Docker, or use the hosted instance, free for personal
+        use with a single vessel. Licensed Apache 2.0.
+      </p>
+      <ul>
+        <li><a href="https://docs.openplotter.cloud/what-is-postgsail.html">What is PostgSail, and how it compares</a></li>
+        <li><a href="https://docs.openplotter.cloud/">Documentation</a></li>
+        <li><a href="https://docs.openplotter.cloud/user/getting-started.html">Getting started</a></li>
+        <li><a href="https://iot.openplotter.cloud/">Hosted instance</a></li>
+        <li><a href="https://github.com/xbgmsharp/postgsail">Source on GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/signalk-postgsail">Signal K plugin</a></li>
+      </ul>
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>
