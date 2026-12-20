@@ -27,7 +27,11 @@ var moment = require('moment');
     signin: { email: 'demo+kapla@openplotter.cloud', pass: 'test', firstname:'First_kapla', lastname:'Last_kapla'},
     login: { email: 'demo+kapla@openplotter.cloud', pass: 'test'},
     vessel: { vessel_email: "demo+kapla@openplotter.cloud", vessel_mmsi: null, vessel_name: "kapla"},
-    preferences: { key: '{email_notifications}', value: false }, /* Disable email_notifications */
+    preferences: [
+      { key: '{notifications,enabled}', value: false }, /* Disable  all notifications */
+      { key: '{notifications,email,enabled}', value: false }, /* Disable email notifications */
+      { key: '{notifications,phone,enabled}', value: false }, /* Disable phone notifications */
+    ],
     vessel_metadata: {
             name: "kapla",
             mmsi: "123456789",
@@ -304,7 +308,11 @@ var moment = require('moment');
     signin: {email: 'demo+aava@openplotter.cloud', pass: 'test', firstname:'first_aava', lastname:'last_aava'},
     login: {email: 'demo+aava@openplotter.cloud', pass: 'test'},
     vessel: {vessel_email: "demo+aava@openplotter.cloud", vessel_mmsi: null, vessel_name: "aava"},
-    preferences: { key: '{email_notifications}', value: false }, /* Disable email_notifications */
+    preferences: [
+      { key: '{notifications,enabled}', value: false }, /* Disable  all notifications */
+      { key: '{notifications,email,enabled}', value: false }, /* Disable email notifications */
+      { key: '{notifications,phone,enabled}', value: false }, /* Disable phone notifications */
+    ],
     vessel_metadata: {
             name: "aava",
             mmsi: "787654321",
@@ -665,12 +673,13 @@ request.set('User-Agent', 'PostgSail unit tests');
 
   describe("Set preferences email_notifications, JWT user_role", function(){
 
-      it('/rpc/update_user_preferences_fn return true', function(done) {
+    test.preferences.forEach(function (subtest) {
+      it(`/rpc/update_user_preferences_fn ${subtest.key} return true`, function(done) {
           // Reset agent so we do not save cookies
           request = supertest.agent(test.cname);
           request
             .post('/rpc/update_user_preferences_fn')
-            .send(test.preferences)
+            .send(subtest)
             .set('Authorization', `Bearer ${user_jwt}`)
             .set('Accept', 'application/json')
             .set('Content-Type', 'application/json')
@@ -686,6 +695,7 @@ request.set('User-Agent', 'PostgSail unit tests');
               done(err);
             });
       });
+    }); // forEach
   }); // JWT user_role
 
   describe("Get versions, JWT user_role", function(){

@@ -37,7 +37,11 @@ let configtime = new Date().toISOString();
     signin: { email: 'demo+kapla@openplotter.cloud', pass: 'test', firstname: 'First_kapla', lastname: 'Last_kapla' },
     login: { email: 'demo+kapla@openplotter.cloud', pass: 'test' },
     vessel: { vessel_email: "demo+kapla@openplotter.cloud", vessel_mmsi: "test", vessel_name: " kapla " },
-    preferences: { key: '{email_notifications}', value: false }, /* Disable email_notifications */
+    preferences: [
+      { key: '{notifications,enabled}', value: false }, /* Disable  all notifications */
+      { key: '{notifications,email,enabled}', value: false }, /* Disable email notifications */
+      { key: '{notifications,phone,enabled}', value: false }, /* Disable phone notifications */
+    ],
     vessel_metadata: {
       name: "kapla",
       mmsi: "123456789",
@@ -186,7 +190,11 @@ let configtime = new Date().toISOString();
     signin: { email: 'demo+aava@openplotter.cloud', pass: 'test', firstname: 'first_aava', lastname: 'last_aava' },
     login: { email: 'demo+aava@openplotter.cloud', pass: 'test' },
     vessel: { vessel_email: "demo+aava@openplotter.cloud", vessel_mmsi: "787654321", vessel_name: " aava " },
-    preferences: { key: '{email_notifications}', value: false }, /* Disable email_notifications */
+    preferences: [
+      { key: '{notifications,enabled}', value: false }, /* Disable  all notifications */
+      { key: '{notifications,email,enabled}', value: false }, /* Disable email notifications */
+      { key: '{notifications,phone,enabled}', value: false }, /* Disable phone notifications */
+    ],
     vessel_metadata: {
       name: "aava",
       mmsi: "n/a",
@@ -446,27 +454,30 @@ let configtime = new Date().toISOString();
 
     describe("Set preferences email_notifications, JWT user_role", function () {
 
-      it('/rpc/update_user_preferences_fn return true', function (done) {
-        // Reset agent so we do not save cookies
-        request = supertest.agent(test.cname);
-        request
-          .post('/rpc/update_user_preferences_fn')
-          .send(test.preferences)
-          .set('Authorization', `Bearer ${user_jwt}`)
-          .set('Accept', 'application/json')
-          .set('Content-Type', 'application/json')
-          .end(function (err, res) {
-            res.status.should.equal(200);
-            should.exist(res.header['content-type']);
-            should.exist(res.header['server']);
-            res.header['content-type'].should.match(new RegExp('json', 'g'));
-            res.header['server'].should.match(new RegExp('postgrest', 'g'));
-            //console.log(res.text);
-            should.exist(res.text);
-            res.text.should.match('true');
-            done(err);
-          });
-      });
+      test.preferences.forEach(function (subtest) {
+
+        it(`/rpc/update_user_preferences_fn ${subtest.key} return true`, function (done) {
+          // Reset agent so we do not save cookies
+          request = supertest.agent(test.cname);
+          request
+            .post('/rpc/update_user_preferences_fn')
+            .send(subtest)
+            .set('Authorization', `Bearer ${user_jwt}`)
+            .set('Accept', 'application/json')
+            .set('Content-Type', 'application/json')
+            .end(function (err, res) {
+              res.status.should.equal(200);
+              should.exist(res.header['content-type']);
+              should.exist(res.header['server']);
+              res.header['content-type'].should.match(new RegExp('json', 'g'));
+              res.header['server'].should.match(new RegExp('postgrest', 'g'));
+              //console.log(res.text);
+              should.exist(res.text);
+              res.text.should.match('true');
+              done(err);
+            });
+        });
+      }); // forEach
     }); // JWT user_role
 
     describe("Get versions, JWT user_role", function () {
